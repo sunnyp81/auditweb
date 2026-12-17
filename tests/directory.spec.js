@@ -64,24 +64,24 @@ test('category and evidence remain useful without JavaScript', async ({ browser 
   const collection = schemas.map(JSON.parse).flatMap(s => s['@graph'] || [s]).find(s => s['@type'] === 'CollectionPage');
   expect(collection).toBeDefined();
   expect(collection.mainEntity.numberOfItems).toBe(10);
-  await page.goto('/'); await expect(page.locator('.evidence-panel:visible')).toHaveCount(3);
-  await expect(page.locator('.evidence-tabs')).toBeHidden(); await context.close();
+  await page.goto('/'); await expect(page.locator('.finding:visible')).toHaveCount(3);
+  await expect(page.locator('.code:visible')).toHaveCount(4);
+  await expect(page.locator('.code').first()).toContainText('Review: noindex directive present');
+  await expect(page.locator('[data-fix-it]:visible')).toHaveCount(0); await context.close();
 });
 
-test('evidence tabs support arrows, Home and End with recorded findings', async ({ page }) => {
+test('homepage shows every recorded finding at once, with evidence, correction and check', async ({ page }) => {
   await open(page, '/');
-  const first = page.getByRole('tab', { name: 'Missing pages' });
-  await first.focus(); await page.keyboard.press('ArrowRight');
-  await expect(page.getByRole('tab', { name: 'HTML checker' })).toBeFocused();
-  await expect(page.getByRole('tabpanel')).toContainText('simulated results');
+  const findings = page.locator('#our-self-audit .finding');
+  await expect(findings).toHaveCount(3);
+  await expect(findings.nth(0)).toContainText('simulated results');
+  await expect(findings.nth(1)).toContainText('four editable Markdown templates');
+  await expect(findings.nth(2)).toContainText('404');
+  for (const finding of await findings.all()) {
+    await expect(finding.locator('dt')).toHaveText(['Evidence', 'Correction', 'Verification']);
+    await expect(finding).toContainText('Recorded on our own website');
+  }
   expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([]);
-  await page.keyboard.press('End');
-  await expect(page.getByRole('tabpanel')).toContainText('four editable Markdown templates');
-  expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([]);
-  await page.keyboard.press('ArrowRight');
-  await expect(first).toBeFocused();
-  await expect(page.getByRole('tabpanel')).toContainText('404');
-  await page.keyboard.press('Home'); await expect(first).toHaveAttribute('aria-selected', 'true');
 });
 
 test('task links restore filters and hidden selections can be removed by name', async ({ page }) => {
