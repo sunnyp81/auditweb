@@ -134,6 +134,39 @@ test('every part of the header and footer logo keeps its colour inside the lette
   }
 });
 
+test('big headings split under the mouse, settle, and go back to plain text', async ({ page }) => {
+  await open(page);
+  const headings = page.locator('.fluid :is(h1, h2), .say h3, .plan h3');
+  expect(await headings.count()).toBe(8);
+  const heading = page.getByRole('heading', { name: 'Tools for your next audit.', exact: true });
+  await heading.scrollIntoViewIfNeeded();
+  const before = await heading.boundingBox();
+  const gap = () => heading.locator('.ghost').evaluate(el => Math.abs(parseFloat(el.style.getPropertyValue('--dx'))));
+  await page.mouse.move(before.x + 20, before.y + 20);
+  await page.mouse.move(before.x + 220, before.y + 30, { steps: 12 });
+  await expect(heading.locator('.ghost')).toHaveAttribute('aria-hidden', 'true');
+  await expect.poll(gap).toBeGreaterThan(2);
+  await expect(heading).toHaveAccessibleName('Tools for your next audit.');
+  expect(await heading.boundingBox()).toEqual(before);
+  const size = await heading.evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+  await expect.poll(gap).toBeLessThan(size * 0.07);
+  await page.waitForTimeout(1500);
+  const settled = await gap();
+  await page.waitForTimeout(300);
+  expect(await gap()).toBe(settled);
+  await page.mouse.move(2, 2);
+  await expect(page.locator('.ghost')).toHaveCount(0);
+  await expect(heading).toHaveText('Tools for your next audit.');
+});
+
+test('headings stay still under the mouse when reduced motion is on', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page);
+  await page.locator('h1').hover();
+  await page.waitForTimeout(200);
+  await expect(page.locator('.ghost')).toHaveCount(0);
+});
+
 test('homepage loads its own font and leaves other pages on theirs', async ({ page }) => {
   const requested = [];
   page.on('request', request => requested.push(request.url()));

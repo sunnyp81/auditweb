@@ -89,6 +89,9 @@ header a[href="/"] span span,footer a[href="/"] span{background-image:linear-gra
 /* Headings come into focus: the colours start split apart and close up as the heading arrives. */
 .fluid h2{font-weight:700;font-size:clamp(38px,6.1vw,104px);line-height:1;letter-spacing:-.024em;text-wrap:balance}
 @media(prefers-reduced-motion:no-preference){.split.in{animation:focus .95s cubic-bezier(.16,.8,.24,1)}}
+/* Under the mouse they split again, only around the pointer. split.js moves it. */
+.fluid :is(h1,h2),.say h3,.plan h3{position:relative;isolation:isolate}
+.ghost{position:absolute;inset:-.25em;padding:.25em;z-index:-1;color:transparent;pointer-events:none;user-select:none;text-wrap:inherit;text-shadow:calc(var(--dx)*-1) calc(var(--dy)*-1) 0 #ff8a1f,var(--dx) var(--dy) 0 #22d3ee;-webkit-mask:radial-gradient(circle 2.1em at var(--x) var(--y),#000 30%,transparent);mask:radial-gradient(circle 2.1em at var(--x) var(--y),#000 30%,transparent)}
 @keyframes focus{from{text-shadow:-.13em 0 rgba(255,138,31,.9),.13em 0 rgba(34,211,238,.9)}to{text-shadow:0 0 rgba(255,138,31,0),0 0 rgba(34,211,238,0)}}
 
 .proof{scroll-margin-top:24px;padding-top:clamp(56px,6vw,96px)}
