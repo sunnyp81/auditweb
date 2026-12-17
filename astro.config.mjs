@@ -11,6 +11,8 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [sitemap({ filter: (page) => !/\/(404(?:\.html)?|thank-you|subscribed)\/?$/.test(new URL(page).pathname) && !cityPaths.has(new URL(page).pathname) })],
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
+    // Keeps the licence notice of the ported glass effect in the published script.
+    build: { rolldownOptions: { output: { comments: { legal: true } } } }
   }
 });

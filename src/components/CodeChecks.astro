@@ -1,0 +1,139 @@
+---
+// Each example is judged by the same code as the free HTML checker. The notes explain each result in plain words.
+// {} marks the part the visitor can change.
+const examples = [
+  {
+    id: 'robots', name: 'HTML indexing directives', field: 'Robots directive',
+    lines: ['<meta name="robots"', '  content="{}">'], value: 'noindex', fix: 'index', size: 9, prompt: 'Type here',
+    review: 'noindex directive present', observed: 'no HTML noindex found',
+    why: 'Keep it on pages that should stay out of search. Remove it only if you didn’t mean it to be there.',
+    then: 'This doesn’t prove the page can be indexed. Headers, robots.txt and Google itself aren’t checked here.',
+  },
+  {
+    id: 'heading', name: 'Main heading', field: 'Main heading text',
+    lines: ['<h1>{}</h1>'], value: '', fix: 'Red bikes', size: 13, prompt: 'Type here',
+    review: 'no text in the main heading', observed: 'main heading found',
+    why: 'The H1 is there but it’s empty, so it doesn’t tell anyone what the page is about.',
+    then: 'There’s one H1 and it has text. Whether it’s a clear heading is still for you to judge.',
+  },
+  {
+    id: 'canonical', name: 'Canonical URL', field: 'Canonical address', context: 'The page being checked is /red-bikes/',
+    lines: ['<link rel="canonical"', '  href="{}">'], value: '/old-bikes/', fix: '/red-bikes/', size: 12, prompt: 'Type here',
+    review: 'canonical differs from the page being checked', observed: 'canonical matches the page being checked',
+    why: 'This names a different address as the preferred one. That can be deliberate, so check before you change it.',
+    then: 'The page names itself as the preferred address. Google can still choose a different one.',
+    broken: 'canonical isn’t a usable web address', brokenWhy: 'It’s empty or not valid, so it doesn’t name a preferred page. Try a path like /red-bikes/',
+  },
+  {
+    id: 'alt', name: 'Image alt attributes', field: 'Image alt text',
+    lines: ['<img src="bike.jpg"', '  alt="{}">'], value: '', fix: 'Red bike', size: 12, prompt: 'Add alt',
+    review: 'alt attribute missing', observed: 'alt attribute found',
+    why: 'The image has no alt attribute at all. Describe it if it carries meaning, or use an empty alt if it’s only decoration.',
+    then: 'The image has alt text. The check can’t tell whether it’s a useful description.',
+  },
+];
+const escape = (text: string) => text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+---
+<div class="checks">
+  <p class="hint"><span class="cap">HTML / EXAMPLE INPUT</span><span class="how">Change the coloured part. It’s checked as you type, by the same rules as our free HTML checker. Orange needs a look. Blue means the check found nothing to review.</span></p>
+  <noscript><style>.checks .how{display:none}</style></noscript>
+  {examples.map(({ id, name, field, context, lines, value, fix, size, review, observed, why, then, prompt, broken, brokenWhy }) => {
+    const [before, after] = lines[lines.length - 1].split('{}');
+    return (
+      <div class:list={['code', { empty: !value }]} role="group" aria-label={`Example HTML: ${name}`} data-check={id} data-name={name} data-fix={fix} data-review={review} data-observed={observed} data-why={why} data-then={then} data-broken={broken} data-broken-why={brokenWhy}>
+        <p class="code-top"><span class="cap">{name}</span>{context && <span class="cap">{context}</span>}</p>
+        <code>{lines.length > 1 && <span class="row">{lines[0]}</span>}<span class="row"><Fragment set:html={id === 'alt' ? '  <span class="attr">alt="</span>' : escape(before)} /><b class="slot" data-slot data-field={field} data-size={size} data-prompt={prompt} style={`--n:${value.length || prompt.length}`}>{value}</b><Fragment set:html={id === 'alt' ? '<span class="attr">"</span>&gt;' : escape(after)} /></span></code>
+        <div class="verdict">
+          <p class="status" data-status><svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M9 3H3v6m13-6h6v6M3 16v6h6m13-6v6h-6"/><path class="tick" pathLength="1" d="m7 12 4 4 7-8"/></svg><span>Review: {review}</span></p>
+          <p class="advice" data-advice>{why}</p>
+          <p class="try" data-try hidden><button class="btn" type="button" data-fix-it>Show the fix</button><span>or type your own</span></p>
+        </div>
+      </div>
+    );
+  })}
+  <div class="say"><h3>Check what your HTML says.</h3><div><p>Inspect titles, canonical tags, robots directives and other on-page signals. Pasted source stays in your browser.</p><a class="link" href="/free-website-audit/">Open the free HTML checker <i class="ar" aria-hidden="true"></i></a></div></div>
+</div>
+<script>
+  // Plain inputs and a few lines of script. The checker itself is only fetched when somebody first changes something.
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const PAGE = 'https://example.com/red-bikes/';
+  document.querySelectorAll<HTMLElement>('[data-check]').forEach((root) => {
+    const slot = root.querySelector<HTMLElement>('[data-slot]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const words = status.querySelector('span')!;
+    const advice = root.querySelector<HTMLElement>('[data-advice]')!;
+    const button = root.querySelector<HTMLButtonElement>('[data-fix-it]')!;
+    const code = root.querySelector('code')!;
+    const { name, fix, review, observed, why, then, check, broken, brokenWhy } = root.dataset as Record<string, string>;
+    const first = slot.textContent!;
+    const input = document.createElement('input');
+    input.className = 'slot';
+    input.value = first;
+    input.maxLength = Number(slot.dataset.size);
+    input.setAttribute('aria-label', slot.dataset.field!);
+    input.placeholder = slot.dataset.prompt!;
+    input.autocomplete = 'off';
+    input.autocapitalize = 'none';
+    input.spellcheck = false;
+    slot.replaceWith(input);
+    status.setAttribute('aria-live', 'polite');
+    root.querySelector<HTMLElement>('[data-try]')!.hidden = false;
+
+    const source = () => {
+      const value = input.value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      if (check === 'alt' && !value) return '<img src="bike.jpg">';
+      return Array.from(code.querySelectorAll('.row')).map((row) => Array.from(row.childNodes).map((n) => (n === input ? value : n.textContent)).join('')).join('\n');
+    };
+    const fit = () => {
+      input.style.setProperty('--n', String(input.value.length || input.placeholder.length));
+      root.classList.toggle('empty', !input.value);
+    };
+    fit();
+    let run = 0;
+    const look = async () => {
+      fit();
+      const mine = ++run;
+      const checker = await import('../lib/html-audit.js').catch(() => null);
+      if (mine !== run) return;
+      if (!checker) {
+        words.textContent = 'The checker didn’t load';
+        advice.textContent = 'Reload the page to try again.';
+        return;
+      }
+      const result = checker.auditHtml(source(), PAGE).checks.find((c: { name: string }) => c.name === name)!;
+      const ok = result.status === 'Observed';
+      root.classList.toggle('ok', ok);
+      const unusable = broken && result.evidence.includes('invalid');
+      const text = `${result.status}: ${ok ? observed : unusable ? broken : review}`;
+      if (words.textContent !== text) words.textContent = text;
+      advice.textContent = ok ? then : unusable ? brokenWhy : why;
+      label(ok);
+    };
+    // The visible words come first, so each button also says which example it belongs to.
+    const label = (ok: boolean) => {
+      button.textContent = ok ? 'Put it back' : 'Show the fix';
+      button.setAttribute('aria-label', `${button.textContent}: ${name}`);
+    };
+    label(false);
+
+    // The answer is typed in one letter at a time, and is done within four tenths of a second.
+    let timer = 0;
+    input.addEventListener('input', () => { clearTimeout(timer); look(); });
+    button.addEventListener('click', () => {
+      clearTimeout(timer);
+      const goal = root.classList.contains('ok') ? first : fix;
+      if (still.matches) { input.value = goal; look(); return; }
+      let shared = 0;
+      while (shared < goal.length && goal[shared] === input.value[shared]) shared++;
+      const pace = Math.min(45, 380 / Math.max(1, input.value.length + goal.length - 2 * shared));
+      const next = () => {
+        const now = input.value;
+        if (now === goal) { look(); return; }
+        input.value = now.length > shared && !goal.startsWith(now) ? now.slice(0, -1) : goal.slice(0, now.length + 1);
+        fit();
+        timer = window.setTimeout(next, pace);
+      };
+      next();
+    });
+  });
+</script>

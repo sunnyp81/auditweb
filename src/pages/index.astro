@@ -1,53 +1,116 @@
-﻿---
+---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import EvidenceExplorer from '../components/EvidenceExplorer.astro';
+import CodeChecks from '../components/CodeChecks.astro';
+import font from '../assets/host-grotesk.woff2?url';
 import '../styles/home.css';
 const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'AuditWeb', url: 'https://auditweb.site', description: 'Website audits with documented findings, prioritised fixes and verification steps.' };
-const scopes = [
-  ['Technical SEO', 'Crawl access, indexing signals, response codes and site structure.', '/technical-website-audit/'],
-  ['Content & search', 'Page intent, titles, internal links and useful content.', '/seo-website-audit/'],
-  ['Experience & access', 'Mobile layouts, navigation, forms and accessibility.', '/website-ux-audit/'],
-  ['Performance & security', 'Loading behaviour, HTTPS and the agreed security checks.', '/website-security-audit/'],
-];
 ---
-<BaseLayout title="AuditWeb — Website Audits with Evidence & Prioritised Fixes" description="Find what needs fixing on your website. Explore professional audits with documented evidence, a free HTML SEO checker and editable audit templates." schema={schema}>
-  <div class="audit-home">
-    <section class="home-hero home-wrap" aria-labelledby="home-title">
-      <div class="hero-copy">
-        <p class="eyebrow">WEBSITE AUDITS / EVIDENCE TO ACTION</p>
-        <h1 id="home-title">Know what’s wrong.<br /><span>Know what to fix.</span></h1>
-        <p class="hero-intro">AuditWeb provides website audits with documented findings, prioritised fixes and a clear way to check the work.</p>
-        <div class="hero-actions"><a class="action-primary" href="/website-audit-services/">Explore professional audits <span aria-hidden="true">↗</span></a><a class="action-secondary" href="/free-website-audit/">Try the free HTML checker <span aria-hidden="true">→</span></a></div>
-        <p class="scope-note">Professional review: agreed site scope.<br />Free checker: pasted HTML, checked in your browser.</p>
-        <a class="proof-jump" href="#our-self-audit">Start with the evidence <span aria-hidden="true">↓</span></a>
+<BaseLayout webfont={false} title="AuditWeb — Website Audits with Evidence & Prioritised Fixes" description="Find what needs fixing on your website. Explore professional audits with documented evidence, a free HTML SEO checker and editable audit templates." schema={schema}>
+  <link slot="head" rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+<div class="fluid">
+  <svg class="inks" aria-hidden="true"><defs><linearGradient id="logo-frame" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e2fbff"/><stop offset=".3" stop-color="#63d5e4"/><stop offset=".7" stop-color="#22d3ee"/><stop offset="1" stop-color="#2a86e8"/></linearGradient><linearGradient id="logo-tick" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#7fc4cf"/><stop offset=".6" stop-color="#fff"/></linearGradient></defs></svg>
+  <section class="hero" aria-labelledby="home-title">
+    <div class="mark" aria-hidden="true" data-glass-host>
+      <div class="cut"><svg viewBox="0 0 25 25" data-glass fill="none"><path data-tone=".7" d="M9 3H3v6m13-6h6v6M3 16v6h6m13-6v6h-6"/><path data-tone=".3" d="m7 12 4 4 7-8"/></svg><span data-glass="0">Audit</span><span class="web" data-glass="1">Web</span></div>
+    </div>
+    <div class="wrap hero-foot">
+      <div>
+        <p class="label">WEBSITE AUDITS / EVIDENCE TO ACTION</p>
+        <h1 id="home-title">Know what’s wrong.<br>Know what to fix.</h1>
       </div>
-      <div class="hero-evidence"><EvidenceExplorer /></div>
-    </section>
-    <section id="our-self-audit" class="self-audit-band" aria-labelledby="proof-title">
-      <div class="home-wrap proof-layout">
-        <div><p class="eyebrow">WE STARTED WITH OUR OWN SITE</p><h2 id="proof-title">Three problems.<br />A documented correction for each.</h2><p>Our self-audit records what failed, what changed and how to reproduce the checks. This is our own work, with no claimed traffic or revenue uplift.</p><a class="text-link" href="/case-studies/auditweb-self-audit/">Read the documented self-audit <span aria-hidden="true">→</span></a></div>
-        <ul class="evidence-list">
-          <li><span class="finding-id">F–01</span><div><h3>Simulated scanner results</h3><p>Replaced with checks of the HTML you supply.</p></div></li>
-          <li><span class="finding-id">F–02</span><div><h3>Promised files were missing</h3><p>Added real PDF and editable template downloads.</p></div></li>
-          <li><span class="finding-id">F–03</span><div><h3>Missing URLs returned success</h3><p>Added and verified a proper HTTP 404 response.</p></div></li>
-        </ul>
+      <div class="hero-act">
+        <p class="intro">AuditWeb provides website audits with documented findings, prioritised fixes and a clear way to check the work.</p>
+        <div class="actions"><a class="btn solid" href="/website-audit-services/">Explore professional audits <i class="ar up" aria-hidden="true"></i></a><a class="btn" href="/free-website-audit/">Try the free HTML checker <i class="ar" aria-hidden="true"></i></a></div>
+        <p class="note">Professional review: agreed site scope.<br>Free checker: pasted HTML, checked in your browser.</p>
       </div>
-    </section>
-    <section class="home-wrap home-section" aria-labelledby="scope-title">
-      <div class="section-heading"><div><p class="eyebrow">PROFESSIONAL REVIEW</p><h2 id="scope-title">The finding is just the start.</h2></div><p>Agree the scope. Review the evidence. Leave with an implementation order and an observable check for each fix.</p></div>
-      <div class="scope-layout"><div class="scope-list">{scopes.map(([title, description, href]) => <a href={href}><div><h3>{title}</h3><p>{description}</p></div><span aria-hidden="true">↗</span></a>)}</div><aside class="deliverable-note" aria-label="Audit deliverables"><p class="eyebrow">YOUR ACTION PLAN</p><h3>Built for the person<br />doing the fixing.</h3><ul><li>Specific affected pages</li><li>Evidence and reproduction steps</li><li>Priorities and dependencies</li><li>Recommended changes</li><li>Verification criteria</li></ul><a class="text-link" href="/website-audit-checklist/">Explore the audit checklist →</a></aside></div>
-      <div class="service-options"><div><h3>Basic audit <span>$297</span></h3><p>Essential checks and a prioritised report for smaller sites.</p></div><div><h3>Comprehensive audit <span>$997</span></h3><p>Broader technical, content and experience review.</p></div><a class="action-secondary" href="/website-audit-services/">Compare scope & next steps →</a></div>
-      <p class="small-note">Prices shown in USD. Confirm scope, deliverables and terms before commissioning work. Larger or complex sites require a custom scope.</p>
-    </section>
-    <section class="resource-band" aria-labelledby="resources-title"><div class="home-wrap home-section">
-      <div class="section-heading"><div><p class="eyebrow">START WITH SOMETHING USEFUL</p><h2 id="resources-title">Tools for your next audit.</h2></div><p>Inspect a page, organise the findings or work through the method. All three resources are open to use.</p></div>
-      <div class="resource-features">
-        <div><div class="source-sample" aria-label="Example HTML checked by the free tool"><span>HTML / EXAMPLE INPUT</span><code>&lt;meta name="robots"<br />&nbsp; content="noindex"&gt;</code><p>Review: noindex directive present</p></div><h3>Check what your HTML says.</h3><p>Inspect titles, canonical tags, robots directives and other on-page signals. Pasted source stays in your browser.</p><a class="text-link" href="/free-website-audit/">Open the free HTML checker →</a></div>
-        <div><div class="template-sample" aria-label="Fields in the actual audit report template"><span>EDITABLE REPORT / .MD</span><strong>F-01: [specific observed issue]</strong><div><span>Evidence</span><span>[response or source excerpt]</span></div><div><span>Change</span><span>[specific action]</span></div><div><span>Verification</span><span>[expected observable result]</span></div></div><h3>Turn findings into a handoff.</h3><p>Four editable Markdown templates and a printable 50-check PDF. No email or account required. <a href="/website-audit-services/report-example/">See a completed report example</a> to understand the finished handoff.</p><a class="text-link" href="/resources/agency-audit-toolkit/">Preview & download the toolkit →</a></div>
+      <a class="jump" href="#our-self-audit">Start with the evidence <i class="ar down" aria-hidden="true"></i></a>
+    </div>
+  </section>
+
+  <section id="our-self-audit" class="proof" aria-labelledby="proof-title">
+    <div class="wrap proof-top">
+      <div>
+        <p class="label">WE STARTED WITH OUR OWN SITE</p>
+        <h2 id="proof-title" class="split">Three problems.<br>A documented correction for each.</h2>
       </div>
-      <a class="guide-route" href="/website-audit/"><div><span class="eyebrow">THE COMPLETE GUIDE</span><h3>Learn how to audit a website.</h3><p>What to check, how to record evidence and where to start.</p></div><span aria-hidden="true">↗</span></a>
-      <a class="guide-route" href="/website-audit-tools/"><div><span class="eyebrow">THE TOOL DIRECTORY</span><h3>Find the right tool for the job.</h3><p>Filter audit tools by task and compare their scope and limits.</p></div><span aria-hidden="true">↗</span></a>
-    </div></section>
-    <section class="home-wrap final-route"><div><p class="eyebrow">A CLEAR NEXT STEP</p><h2>Get an audit you can act on.</h2><p>Start with your website, your business question and the scope you need reviewed.</p></div><a class="action-primary" href="/website-audit-services/">Explore professional audits ↗</a></section>
-  </div>
+      <div>
+        <p>Our self-audit records what failed, what changed and how to reproduce the checks. This is our own work, with no claimed traffic or revenue uplift.</p>
+        <a class="link" href="/case-studies/auditweb-self-audit/">Read the documented self-audit <i class="ar" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <ol class="findings">
+      <li class="finding wrap">
+        <div class="found"><span class="id">F–01</span><h3>Simulated scanner results</h3><p>Replaced with checks of the HTML you supply.</p><span class="area">HTML checker</span></div>
+        <div class="swap">
+          <div class="side was"><span class="cap">BEFORE · ISSUE</span><strong>Simulated</strong><span class="means">No inspected page evidence</span></div>
+          <div class="side now"><span class="cap">AFTER · CORRECTION</span><strong data-glass-host><span class="cut"><span class="web" data-glass="1">Source</span></span></strong><span class="means">Findings from supplied HTML</span></div>
+        </div>
+        <div class="record">
+          <div><p class="happened">The scanner showed simulated results.</p><p class="when">Recorded on our own website · <time datetime="2026-09-05">5 Sept 2026</time></p><a class="link" href="/case-studies/auditweb-self-audit/">Read the case study <i class="ar" aria-hidden="true"></i></a></div>
+          <dl><div><dt>Evidence</dt><dd>The old scanner generated results without inspecting the submitted website.</dd></div><div><dt>Correction</dt><dd>Replaced it with browser-local checks of pasted HTML.</dd></div><div><dt>Verification</dt><dd>Load the sample HTML. Confirm missing tags and a noindex directive are reported.</dd></div></dl>
+        </div>
+      </li>
+      <li class="finding wrap">
+        <div class="found"><span class="id">F–02</span><h3>Promised files were missing</h3><p>Added real PDF and editable template downloads.</p><span class="area">Downloads</span></div>
+        <div class="swap">
+          <div class="side was"><span class="cap">BEFORE · ISSUE</span><strong>Missing</strong><span class="means">No downloadable deliverable</span></div>
+          <div class="side now"><span class="cap">AFTER · CORRECTION</span><strong data-glass-host><span class="cut"><span class="web" data-glass="1">Files</span></span></strong><span class="means">PDF and editable templates</span></div>
+        </div>
+        <div class="record">
+          <div><p class="happened">Promised downloads had no files.</p><p class="when">Recorded on our own website · <time datetime="2026-09-05">5 Sept 2026</time></p><a class="link" href="/case-studies/auditweb-self-audit/">Read the case study <i class="ar" aria-hidden="true"></i></a></div>
+          <dl><div><dt>Evidence</dt><dd>Pages promised downloadable audit resources without working files.</dd></div><div><dt>Correction</dt><dd>Created a 50-check PDF and four editable Markdown templates.</dd></div><div><dt>Verification</dt><dd>Download and open the PDF and ZIP. Confirm the checklist and templates are present.</dd></div></dl>
+        </div>
+      </li>
+      <li class="finding wrap">
+        <div class="found"><span class="id">F–03</span><h3>Missing URLs returned success</h3><p>Added and verified a proper HTTP 404 response.</p><span class="area">Missing pages</span></div>
+        <div class="swap">
+          <div class="side was"><span class="cap">BEFORE · ISSUE</span><strong>200</strong><span class="means">Homepage returned</span></div>
+          <div class="side now"><span class="cap">AFTER · CORRECTION</span><strong data-glass-host><span class="cut"><span class="web" data-glass="1">404</span></span></strong><span class="means">Missing page identified</span></div>
+        </div>
+        <div class="record">
+          <div><p class="happened">Missing pages returned the homepage.</p><p class="when">Recorded on our own website · <time datetime="2026-09-05">5 Sept 2026</time></p><a class="link" href="/case-studies/auditweb-self-audit/">Read the case study <i class="ar" aria-hidden="true"></i></a></div>
+          <dl><div><dt>Evidence</dt><dd>A nonexistent URL returned the same HTML as the homepage.</dd></div><div><dt>Correction</dt><dd>Added a dedicated missing-page response.</dd></div><div><dt>Verification</dt><dd>Request the missing URL again. Confirm HTTP 404 and a helpful error page.</dd></div></dl>
+        </div>
+      </li>
+    </ol>
+    <p class="wrap proof-end"><span>AUDITWEB / FIELD NOTES</span><span>Owned-site example · recorded evidence</span></p>
+  </section>
+
+  <section class="wrap scope" aria-labelledby="scope-title">
+    <div class="top"><div><p class="label">PROFESSIONAL REVIEW</p><h2 id="scope-title" class="split">The finding is just the start.</h2></div><p>Agree the scope. Review the evidence. Leave with an implementation order and an observable check for each fix.</p></div>
+    <div class="areas">
+      <a href="/technical-website-audit/"><h3>Technical SEO</h3><p>Crawl access, indexing signals, response codes and site structure.</p><i class="ar up" aria-hidden="true"></i></a>
+      <a href="/seo-website-audit/"><h3>Content &amp; search</h3><p>Page intent, titles, internal links and useful content.</p><i class="ar up" aria-hidden="true"></i></a>
+      <a href="/website-ux-audit/"><h3>Experience &amp; access</h3><p>Mobile layouts, navigation, forms and accessibility.</p><i class="ar up" aria-hidden="true"></i></a>
+      <a href="/website-security-audit/"><h3>Performance &amp; security</h3><p>Loading behaviour, HTTPS and the agreed security checks.</p><i class="ar up" aria-hidden="true"></i></a>
+    </div>
+    <div class="buy">
+      <aside class="plan" aria-label="Audit deliverables"><p class="label">YOUR ACTION PLAN</p><h3>Built for the person<br>doing the fixing.</h3><ul><li>Specific affected pages</li><li>Evidence and reproduction steps</li><li>Priorities and dependencies</li><li>Recommended changes</li><li>Verification criteria</li></ul><a class="link" href="/website-audit-checklist/">Explore the audit checklist <i class="ar" aria-hidden="true"></i></a></aside>
+      <div class="prices">
+        <div><h3>Basic audit <span><b>$297</b></span></h3><p>Essential checks and a prioritised report for smaller sites.</p></div>
+        <div><h3>Comprehensive audit <span><b>$997</b></span></h3><p>Broader technical, content and experience review.</p></div>
+        <a class="btn solid" href="/website-audit-services/">Compare scope &amp; next steps <i class="ar" aria-hidden="true"></i></a>
+        <p class="note">Prices shown in USD. Confirm scope, deliverables and terms before commissioning work. Larger or complex sites require a custom scope.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap kit" aria-labelledby="resources-title">
+    <div class="top"><div><p class="label">START WITH SOMETHING USEFUL</p><h2 id="resources-title" class="split">Tools for your next audit.</h2></div><p>Inspect a page, organise the findings or work through the method. All three resources are open to use.</p></div>
+    <CodeChecks />
+    <div class="tool tool-sheet">
+      <div class="say"><h3>Turn findings into a handoff.</h3><div><p>Four editable Markdown templates and a printable 50-check PDF. No email or account required. <a href="/website-audit-services/report-example/">See a completed report example</a> to understand the finished handoff.</p><a class="link" href="/resources/agency-audit-toolkit/">Preview &amp; download the toolkit <i class="ar" aria-hidden="true"></i></a></div></div>
+      <div class="sheet" role="group" aria-label="Fields in the actual audit report template"><span class="cap">EDITABLE REPORT / .MD</span><strong>F-01: [specific observed issue]</strong><div><span>Evidence</span><span>[response or source excerpt]</span></div><div><span>Change</span><span>[specific action]</span></div><div><span>Verification</span><span>[expected observable result]</span></div></div>
+    </div>
+    <div class="areas guides">
+      <a href="/website-audit/"><div><span class="label">THE COMPLETE GUIDE</span><h3>Learn how to audit a website.</h3></div><p>What to check, how to record evidence and where to start.</p><i class="ar up" aria-hidden="true"></i></a>
+      <a href="/website-audit-tools/"><div><span class="label">THE TOOL DIRECTORY</span><h3>Find the right tool for the job.</h3></div><p>Filter audit tools by task and compare their scope and limits.</p><i class="ar up" aria-hidden="true"></i></a>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap last"><div><p class="label">A CLEAR NEXT STEP</p><h2 class="split">Get an audit you can act on.</h2><p>Start with your website, your business question and the scope you need reviewed.</p></div><a class="btn solid" href="/website-audit-services/">Explore professional audits <i class="ar up" aria-hidden="true"></i></a></div>
+  </section>
+</div>
 </BaseLayout>
+<script>import '../scripts/glass.js';</script>

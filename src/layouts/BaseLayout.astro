@@ -11,6 +11,7 @@ interface Props {
   ogImage?: string;
   schema?: object;
   noindex?: boolean;
+  webfont?: boolean;
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   ogImage = '/images/og-default.png',
   schema,
   noindex = false,
+  webfont = true,
 } = Astro.props;
 
 const siteName = 'AuditWeb';
@@ -90,9 +92,12 @@ const schemaGraph = {
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional" rel="stylesheet" />
+  {webfont && <Fragment>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional" rel="stylesheet" />
+  </Fragment>}
+  <slot name="head" />
 
   <!-- Schema -->
   <script type="application/ld+json" set:html={JSON.stringify(schemaGraph).replace(/</g, '\\u003c')} />
